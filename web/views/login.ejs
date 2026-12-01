@@ -1,0 +1,18 @@
+<%- include('partials/head', { title: meta.title + ' — SECURA', wrapClass: 'narrow' }) %>
+  <a class="back" href="/">← กลับหน้าแรก</a>
+  <h1><%= meta.title %> <span class="badge <%= meta.badge %>"><%= meta.level %></span></h1>
+  <ul class="spec">
+    <% meta.specs.forEach(function (s) { %>
+      <li><strong><%= s[0] %>:</strong> <%= s[1] %></li>
+    <% }); %>
+  </ul>
+  <% if (error) { %><div class="error"><%= error %></div><% } %>
+  <form method="post" action="<%= meta.route %>" autocomplete="off">
+    <label for="Username">Username</label>
+    <input id="Username" name="Username" autocomplete="username" />
+    <label for="Password">Password</label>
+    <input id="Password" name="Password" type="password" autocomplete="current-password" />
+    <button type="submit">เข้าสู่ระบบ</button>
+  </form>
+  <p class="note">ทดสอบปกติ: <code><%= meta.hint %></code></p>
+<%- include('partials/foot') %>

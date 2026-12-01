@@ -1,0 +1,57 @@
+<%- include('partials/head', { title: 'SECURA — Grp2 Build & Breach', wrapClass: '' }) %>
+
+  <section class="hero">
+    <p class="eyebrow">Computer Security · Lab Attack Target</p>
+    <h1>Build &amp; Breach — เว็บเซิร์ฟเวอร์เป้าหมายสำหรับทดสอบการโจมตี</h1>
+    <p class="sub">ระบบหน้า Login 3 ระดับความปลอดภัย สำหรับทดสอบ Normal Login, Online Password Attacks และ Offline Dictionary Attack — ใช้ในห้องปฏิบัติการเครือข่ายแยกเฉพาะกลุ่ม (Isolated Lab Network) เท่านั้น</p>
+  </section>
+
+  <h2 class="section-title">หน้า Login ทั้ง 3 ระดับ</h2>
+  <section class="cards">
+    <a class="card weak" href="/Login1">
+      <h2>Login Page 1 <span class="badge b-weak">WEAK</span></h2>
+      <span class="lvl">MD5 · No Lockout · SQLi</span>
+      <p>Unsalted MD5, ไม่มี Rate Limit / Lockout, มีช่องโหว่ SQL Injection โดยตั้งใจ</p>
+      <div class="go">เปิดหน้า Login →</div>
+    </a>
+    <a class="card moderate" href="/Login2">
+      <h2>Login Page 2 <span class="badge b-moderate">MODERATE</span></h2>
+      <span class="lvl">SHA-256 · Parameterized</span>
+      <p>Unsalted SHA-256, Parameterized Query กัน SQLi แต่ยังไม่มีกลไกต้านการโจมตีอัตโนมัติ</p>
+      <div class="go">เปิดหน้า Login →</div>
+    </a>
+    <a class="card strong" href="/Login3">
+      <h2>Login Page 3 <span class="badge b-strong">STRONG</span></h2>
+      <span class="lvl">Bcrypt · Lockout · Validation</span>
+      <p>Bcrypt (Cost 12), Account Lockout 5 ครั้ง / 15 นาที, Input Validation ครบถ้วน</p>
+      <div class="go">เปิดหน้า Login →</div>
+    </a>
+  </section>
+
+  <h2 class="section-title">บัญชีทดสอบ (Test Accounts)</h2>
+  <section class="panel">
+    <table>
+      <thead>
+        <tr><th>หน้า Login</th><th>Username</th><th>Password</th><th>หมายเหตุ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge b-weak">WEAK</span> Page 1</td><td><code>user1</code></td><td><code>123456</code></td><td>รหัสผ่านอันดับ 1 ใน RockYou</td></tr>
+        <tr><td><span class="badge b-moderate">MODERATE</span> Page 2</td><td><code>user2</code></td><td><code>password</code></td><td>รหัสผ่านยอดนิยมใน RockYou</td></tr>
+        <tr><td><span class="badge b-strong">STRONG</span> Page 3</td><td><code>user3</code></td><td><code>S3cure!Grp2#2026</code></td><td>รหัสผ่านซับซ้อน ไม่มีใน Wordlist</td></tr>
+      </tbody>
+    </table>
+    <p class="note">บัญชีเสริมสำหรับ Password Spraying: <code>alice</code>, <code>bob</code> · หน้าแสดงผลหลัง Login สำเร็จร่วมกัน: <a href="/Success">/Success</a> · Export Hash สำหรับ Offline: <a href="/ExportHashes">/ExportHashes</a></p>
+    <p class="note">DB Provider ปัจจุบัน: <strong><%= provider %></strong> · ตรวจสุขภาพระบบ: <a href="/health">/health</a></p>
+  </section>
+
+  <div class="mascot">
+    <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" stroke="#00D9FF" stroke-width="1.5" fill="rgba(0,180,255,.06)"/>
+      <path d="M24 12a9 9 0 0 1 9 9v4a9 9 0 0 1-18 0v-4a9 9 0 0 1 9-9Z" fill="rgba(0,217,255,.12)" stroke="#00D9FF" stroke-width="1.2"/>
+      <circle cx="20" cy="23" r="1.6" fill="#00D9FF"/><circle cx="28" cy="23" r="1.6" fill="#00D9FF"/>
+      <path d="M20 29c2 1.5 6 1.5 8 0" stroke="#00E676" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <span class="msg"><strong>เริ่มต้นได้เลย:</strong> ล็อกอินด้วยบัญชีทดสอบด้านบน แล้วลองรันสคริปต์โจมตีในโฟลเดอร์ <code>attacks/</code> เทียบผลแต่ละระดับความปลอดภัย</span>
+  </div>
+
+<%- include('partials/foot') %>

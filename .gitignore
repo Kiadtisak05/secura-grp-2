@@ -1,0 +1,22 @@
+# Secrets / local env
+.env
+*.local
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Logs / runtime
+web/logs/*.log
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
