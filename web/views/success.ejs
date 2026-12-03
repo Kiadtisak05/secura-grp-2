@@ -1,0 +1,15 @@
+<%- include('partials/head', { title: 'เข้าสู่ระบบสำเร็จ — SECURA', wrapClass: 'narrow' }) %>
+  <div class="success-box">
+    <div class="check">✓</div>
+    <h1>เข้าสู่ระบบสำเร็จ</h1>
+    <table>
+      <tbody>
+        <tr><th>ชื่อผู้ใช้ (Username)</th><td><strong><%= authUser %></strong></td></tr>
+        <tr><th>เข้าสู่ระบบจาก (Source Page)</th><td><strong><%= authPage %></strong></td></tr>
+        <tr><th>เวลา (Login Time)</th><td><%= authTime %></td></tr>
+      </tbody>
+    </table>
+    <p class="note">หน้านี้คือ Shared Login Success Page ร่วมกันของ Login ทั้ง 3 หน้า ตามโจทย์ Grp2</p>
+    <p><a href="/">← กลับหน้าแรก</a> · <a href="/Logout">ออกจากระบบ</a></p>
+  </div>
+<%- include('partials/foot') %>

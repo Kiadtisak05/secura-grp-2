@@ -1,0 +1,21 @@
+<%- include('partials/head', { title: 'Export Hashes — SECURA', wrapClass: '' }) %>
+  <a class="back" href="/">← กลับหน้าแรก</a>
+  <h1>Export Password Hashes <span class="badge b-info">OFFLINE</span></h1>
+  <p class="sub">จำลองสถานการณ์ที่ผู้โจมตี Dump ตารางผู้ใช้จากฐานข้อมูลสำเร็จ (Part 2) — ใช้ในห้อง Lab เท่านั้น</p>
+  <section class="panel">
+    <p class="note">ดาวน์โหลดไฟล์ Hash สำหรับ Hashcat / John:
+      <a href="/ExportHashes/download?type=md5">hashes_md5.txt</a> ·
+      <a href="/ExportHashes/download?type=sha256">hashes_sha256.txt</a> ·
+      <a href="/ExportHashes/download?type=bcrypt">hashes_bcrypt.txt</a>
+    </p>
+    <table>
+      <thead><tr><th>เป้าหมาย</th><th>Username</th><th>Password Hash</th></tr></thead>
+      <tbody>
+        <% rows.forEach(function (r) { %>
+          <tr><td><%= r.page %></td><td><code><%= r.user %></code></td><td><code><%= r.hash %></code></td></tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <p class="note">โหมด Hashcat: <code>-m 0</code> = MD5 · <code>-m 1400</code> = SHA-256 · <code>-m 3200</code> = Bcrypt — คำสั่งเต็มดูใน <code>offline-cracking/OFFLINE_ATTACK_GUIDE.md</code></p>
+  </section>
+<%- include('partials/foot') %>
