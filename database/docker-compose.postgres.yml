@@ -1,0 +1,23 @@
+# PostgreSQL for the Grp2 lab, run via Docker (no local install needed).
+# Usage: docker compose -f database/docker-compose.postgres.yml up -d
+# Host port 5433 is used so it does not clash with a locally-installed PostgreSQL on 5432.
+services:
+  postgres:
+    image: postgres:16
+    container_name: secura-grp2-postgres
+    environment:
+      POSTGRES_DB: grp2lab
+      POSTGRES_USER: grp2
+      POSTGRES_PASSWORD: Grp2Lab!2026
+    ports:
+      - "5433:5432"
+    volumes:
+      - grp2_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grp2 -d grp2lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  grp2_pgdata:
